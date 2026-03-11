@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 4%;
+    --foreground: 0 0% 100%;
+    --card: 220 16% 12%;
+    --card-foreground: 0 0% 100%;
+    --popover: 220 16% 12%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 183 100% 50%;
+    --primary-foreground: 220 30% 4%;
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 16% 16%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 183 100% 50%;
+    --accent-foreground: 220 30% 4%;
+    --destructive: 0 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 16% 20%;
+    --input: 220 16% 20%;
+    --ring: 183 100% 50%;
+    --chart-1: 183 100% 50%;
+    --chart-2: 0 100% 60%;
+    --chart-3: 220 16% 60%;
+    --chart-4: 120 60% 45%;
+    --chart-5: 40 80% 55%;
+    --radius: 0.5rem;
+    --sidebar-background: 220 16% 8%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 183 100% 50%;
+    --sidebar-primary-foreground: 220 30% 4%;
+    --sidebar-accent: 220 16% 16%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 16% 20%;
+    --sidebar-ring: 183 100% 50%;
+    --cyan-neon: 183 100% 50%;
+    --red-alert: 0 100% 60%;
+    --graphite: 220 16% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glow-cyan {
+    filter: drop-shadow(0 0 8px hsl(183 100% 50% / 0.6));
+  }
+  .glow-red {
+    filter: drop-shadow(0 0 8px hsl(0 100% 60% / 0.6));
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@keyframes pulse-alarm {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 hsl(0 100% 60% / 0.5); 
+  }
+  50% { 
+    box-shadow: 0 0 20px 8px hsl(0 100% 60% / 0.3); 
+  }
+}
+
+.animate-pulse-alarm {
+  animation: pulse-alarm 2s ease-in-out infinite;
+}
+
+@keyframes pulse-cyan {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 hsl(183 100% 50% / 0.4); 
+  }
+  50% { 
+    box-shadow: 0 0 16px 4px hsl(183 100% 50% / 0.2); 
+  }
+}
+
+.animate-pulse-cyan {
+  animation: pulse-cyan 2s ease-in-out infinite;
+}
